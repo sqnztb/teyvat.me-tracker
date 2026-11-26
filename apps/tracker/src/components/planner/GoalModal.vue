@@ -18,9 +18,11 @@ import type {
   CharacterTarget,
   CustomCharacter,
   CustomWeapon,
+  GoalPreset,
   Good,
   WeaponTarget,
 } from '@gdt/shared'
+import { MAX_GOAL_PRESETS } from '@gdt/shared'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import {
   CircleAlert,
@@ -42,6 +44,7 @@ import ElementIcon from '@/components/ui/ElementIcon.vue'
 import GameIcon from '@/components/ui/GameIcon.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiIconButton from '@/components/ui/UiIconButton.vue'
+import UiInput from '@/components/ui/UiInput.vue'
 import UiModal from '@/components/ui/UiModal.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 import { characterIcon, weaponIcon } from '@/lib/assets'
@@ -71,7 +74,8 @@ import {
   type WeaponGoalView,
 } from './model'
 import NumberStepper from './NumberStepper.vue'
-import { PRESETS, applyPreset, type Preset } from './presets'
+import { newGoalId } from './goal-ids'
+import { applyPreset, presetList, presetShortName, type Preset } from './presets'
 import RosterGrid from './RosterGrid.vue'
 import WeaponChooser from './WeaponChooser.vue'
 import WeaponGoalBlock from './WeaponGoalBlock.vue'
@@ -83,7 +87,9 @@ import WeaponGoalBlock from './WeaponGoalBlock.vue'
  * allow them) and Weapon goals (any weapon of its type, owned or not, the
  * same one twice if wanted), Artifacts (sets, main stats and ticks, ticked
  * from the capture too: ArtifactGoalBlock); a custom character also has its
- * profile and "Replace with" a real one. Presets set the whole goal in one click. A
+ * profile and "Replace with" a real one. Presets set the whole goal in one click
+ * (the user's own after the built-in ones), and a goal set by hand can be
+ * kept as a preset of its own ("Save as preset", named in place). A
  * weapon on its own card gets its editor alone. The cost of the card is
  * beside it as a checklist (CostChecklist: have of need, a mark per state).
  *
@@ -120,6 +126,8 @@ const props = defineProps<{
   farming: FarmingData | null
   /** The tab to open on (a card's Artifacts row); null: the last one used. */
   startTab?: string | null
+  /** Goal presets of the user's own (Planner settings). */
+  ownPresets?: readonly GoalPreset[]
 }>()
 const emit = defineEmits<{
   close: []
@@ -137,6 +145,8 @@ const emit = defineEmits<{
   favorite: []
   remove: []
   replace: [real: string]
+  /** The goal's level and talents kept as a preset of the user's own. */
+  savePreset: [preset: GoalPreset]
 }>()
 
 const feedback = useFeedback()
@@ -176,6 +186,9 @@ const replacing = ref(false)
 const replaceWith = ref<string | null>(null)
 const noteOpen = ref(false)
 const note = ref('')
+/** "Save as preset" open: the name being typed. */
+const naming = ref(false)
+const presetName = ref('')
 watch(
   () => [props.open, props.entry?.id] as const,
   ([open], before) => {
@@ -186,6 +199,7 @@ watch(
       replaceWith.value = null
       noteOpen.value = !!props.entry?.note
       note.value = props.entry?.note ?? ''
+      naming.value = false
       if (props.startTab && TABS_SAVED.includes(props.startTab)) tab.value = props.startTab as Tab
       if (tab.value === 'custom' && !c.value?.custom && !customWeapons.value.length) {
         tab.value = 'level'
@@ -276,6 +290,31 @@ function setConstellation(value: number) {
   if (!ch || !stored.value) return
   const constellation = value > ch.capturedConstellation ? value : undefined
   setCharacter({ ...stored.value, constellation })
+}
+
+const presets = computed(() => presetList(props.ownPresets))
+const presetsFull = computed(() => (props.ownPresets?.length ?? 0) >= MAX_GOAL_PRESETS)
+/** No preset makes the goal as it is: set by hand, so it can be kept as one. */
+const handShaped = computed(() => !presets.value.some(presetOn))
+
+function startNaming() {
+  const goal = stored.value
+  if (!goal) return
+  presetName.value = presetShortName(goal)
+  naming.value = true
+}
+function saveGoalPreset() {
+  const goal = stored.value
+  const name = presetName.value.trim().slice(0, 40)
+  if (!goal || !name || presetsFull.value) return
+  emit('savePreset', {
+    id: newGoalId(),
+    name,
+    level: goal.level,
+    ascension: goal.ascension,
+    talents: { auto: goal.talents.auto, skill: goal.talents.skill, burst: goal.talents.burst },
+  })
+  naming.value = false
 }
 
 const presetOn = (p: Preset) => {
@@ -619,7 +658,7 @@ const replaceSelected = computed<ReadonlySet<string>>(
               }}</span>
               <div class="grid grid-cols-2 gap-1.5">
                 <button
-                  v-for="p in PRESETS"
+                  v-for="p in presets"
                   :key="p.id"
                   type="button"
                   :aria-pressed="presetOn(p)"
@@ -635,6 +674,42 @@ const replaceSelected = computed<ReadonlySet<string>>(
                   {{ p.label }}
                 </button>
               </div>
+              <form
+                v-if="naming"
+                class="flex items-center gap-1.5"
+                @submit.prevent="saveGoalPreset"
+                @keydown.esc.stop="naming = false"
+              >
+                <UiInput
+                  v-model="presetName"
+                  maxlength="40"
+                  class="min-w-0 flex-1"
+                  :aria-label="$t('planner.editor.presetName')"
+                  :placeholder="$t('planner.editor.presetName')"
+                  autofocus
+                />
+                <UiButton type="submit" variant="primary" size="sm" :disabled="!presetName.trim()">
+                  {{ $t('planner.common.save') }}
+                </UiButton>
+                <UiIconButton :label="$t('planner.common.cancel')" @click="naming = false">
+                  <X class="size-4" aria-hidden="true" />
+                </UiIconButton>
+              </form>
+              <button
+                v-else-if="handShaped"
+                type="button"
+                class="flex min-h-9 items-center gap-2 rounded-lg border border-dashed border-border-strong px-3 text-sm text-text-secondary transition-colors enabled:hover:border-solid enabled:hover:text-text-primary disabled:opacity-50"
+                :disabled="presetsFull"
+                :title="
+                  presetsFull
+                    ? $t('planner.editor.presetsFull', { n: MAX_GOAL_PRESETS })
+                    : $t('planner.editor.savePresetTitle')
+                "
+                @click="startNaming"
+              >
+                <Plus class="size-4" aria-hidden="true" />
+                {{ $t('planner.editor.savePreset') }}
+              </button>
             </div>
           </template>
           <button

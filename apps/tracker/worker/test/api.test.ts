@@ -1931,7 +1931,9 @@ describe('progress set by hand', () => {
     const { client } = await signUp()
     const { account } = await createAccount(client)
     const path = `/api/accounts/${account.id}/settings`
-    type S = { settings: { ar: number | null; wl: number | null; planner: object } }
+    type S = {
+      settings: { ar: number | null; wl: number | null; planner: { goalPresets?: unknown } }
+    }
     const before = await client.json<S>(path)
     expect(before.settings).toMatchObject({
       ar: null,
@@ -1960,7 +1962,33 @@ describe('progress set by hand', () => {
       crafting: true,
       gems: true,
       solvent: true,
+      goalPresets: [],
     })
+    const own = { id: 'abc123', name: '80 + 1/8/8', level: 80, ascension: 5 }
+    const saved = await client.json<S>(path, {
+      method: 'PATCH',
+      json: { planner: { goalPresets: [{ ...own, talents: { auto: 1, skill: 8, burst: 8 } }] } },
+    })
+    expect(saved.settings.planner.goalPresets).toEqual([
+      { ...own, talents: { auto: 1, skill: 8, burst: 8 } },
+    ])
+    const talents = { auto: 1, skill: 8, burst: 8 }
+    for (const goalPresets of [
+      [{ ...own, talents: { ...talents, burst: 11 } }],
+      [{ ...own, name: ' ', talents }],
+      [{ ...own, id: 'NOPE!', talents }],
+      [
+        { ...own, talents },
+        { ...own, talents },
+      ],
+      [{ ...own, talents, extra: 1 }],
+    ]) {
+      const response = await client.fetch(path, {
+        method: 'PATCH',
+        json: { planner: { goalPresets } },
+      })
+      expect(response.status, JSON.stringify(goalPresets)).toBe(400)
+    }
     const hidden = await client.json<S>(path, {
       method: 'PATCH',
       json: { planner: { crafting: false } },

@@ -71,6 +71,10 @@
     "custom": {
       "label": "Personnalisé",
       "title": "Part de l'état actuel : réglez chaque partie vous-même"
+    },
+    "own": {
+      "title": "Niveau {level}, aptitudes {talents} ; jamais sous l'état actuel",
+      "asNow": "inchangé"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "Capture : {text}",
     "resetTitle": "Revenir à la capture",
     "reset": "Réinitialiser",
-    "cost": "Coût"
+    "cost": "Coût",
+    "savePreset": "Enregistrer comme préréglage",
+    "savePresetTitle": "Garder le niveau et les aptitudes de cet objectif comme préréglage personnel",
+    "presetName": "Nom du préréglage",
+    "presetsFull": "{n} préréglages au maximum : retirez-en un dans les Paramètres du Planificateur"
   },
   "picker": {
     "characters": "Personnages",
@@ -446,7 +454,12 @@
     "craftingTitle": "La liste de la vue Farm de ce qu'il faut convertir, synthétiser et forger",
     "crafting": "Liste de synthèse",
     "gems": "Gemmes",
-    "gemsTitle": "Compte les gemmes d'élévation. Désactivé : elles quittent tous les coûts, les boss ne se farment que pour leurs matériaux"
+    "gemsTitle": "Compte les gemmes d'élévation. Désactivé : elles quittent tous les coûts, les boss ne se farment que pour leurs matériaux",
+    "presets": "Préréglages d'objectif",
+    "presetsTitle": "Vos propres préréglages, après ceux fournis. Un préréglage ne fixe jamais un objectif sous l'état actuel : le niveau « Inchangé » ou une aptitude à 1 laisse cette partie telle quelle.",
+    "addPreset": "Ajouter un préréglage",
+    "levelAsNow": "Inchangé",
+    "noPresets": "Aucun pour l'instant. Ajoutez-en un ici, ou réglez un objectif à la main et choisissez Enregistrer comme préréglage dans son éditeur."
   },
   "roster": {
     "search": "Rechercher des personnages",
@@ -662,6 +675,7 @@
     "doneSelecting": "Sélection terminée",
     "done": "Terminer",
     "doneGoals": "Objectifs terminés",
-    "loading": "Chargement du Planificateur"
+    "loading": "Chargement du Planificateur",
+    "presetSaved": "Préréglage enregistré : {name}"
   }
 }

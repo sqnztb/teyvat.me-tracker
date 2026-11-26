@@ -71,6 +71,10 @@
     "custom": {
       "label": "Personalizado",
       "title": "Começa no estado atual: defina cada parte você mesmo"
+    },
+    "own": {
+      "title": "Nível {level}, talentos {talents}; nunca abaixo do atual",
+      "asNow": "como está"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "Captura: {text}",
     "resetTitle": "Voltar à captura",
     "reset": "Redefinir",
-    "cost": "Custo"
+    "cost": "Custo",
+    "savePreset": "Salvar como predefinição",
+    "savePresetTitle": "Guardar o nível e os talentos desta meta como uma predefinição sua",
+    "presetName": "Nome da predefinição",
+    "presetsFull": "{n} predefinições é o máximo: remova uma em Ajustes do Planejador"
   },
   "picker": {
     "characters": "Personagens",
@@ -446,7 +454,12 @@
     "craftingTitle": "A lista da exibição de farm do que converter, sintetizar e forjar",
     "crafting": "Lista de síntese",
     "gems": "Gemas",
-    "gemsTitle": "Conta as gemas de ascensão. Desligado: saem de todos os custos e os chefes são farmados só pelos materiais de chefe"
+    "gemsTitle": "Conta as gemas de ascensão. Desligado: saem de todos os custos e os chefes são farmados só pelos materiais de chefe",
+    "presets": "Predefinições de meta",
+    "presetsTitle": "Suas próprias predefinições, listadas depois das incluídas. Uma predefinição nunca deixa uma meta abaixo do estado atual, então o nível \"Como está\" ou um talento em 1 deixa essa parte como está.",
+    "addPreset": "Adicionar predefinição",
+    "levelAsNow": "Como está",
+    "noPresets": "Nenhuma ainda. Adicione uma aqui, ou defina uma meta à mão e escolha Salvar como predefinição no editor dela."
   },
   "roster": {
     "search": "Buscar personagens",
@@ -662,6 +675,7 @@
     "doneSelecting": "Concluir seleção",
     "done": "Concluir",
     "doneGoals": "Metas concluídas",
-    "loading": "Carregando o Planejador"
+    "loading": "Carregando o Planejador",
+    "presetSaved": "Predefinição salva: {name}"
   }
 }

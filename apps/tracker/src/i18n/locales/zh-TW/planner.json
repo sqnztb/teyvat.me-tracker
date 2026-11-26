@@ -71,6 +71,10 @@
     "custom": {
       "label": "自訂",
       "title": "從目前狀態開始：自行設定各項"
+    },
+    "own": {
+      "title": "等級 {level}，天賦 {talents}；不低於目前",
+      "asNow": "不變"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "擷取：{text}",
     "resetTitle": "恢復為擷取資料",
     "reset": "重設",
-    "cost": "消耗"
+    "cost": "消耗",
+    "savePreset": "儲存為預設",
+    "savePresetTitle": "將此目標的等級和天賦儲存為自己的預設",
+    "presetName": "預設名稱",
+    "presetsFull": "最多 {n} 個預設：請在養成規劃設定中刪除一個"
   },
   "picker": {
     "characters": "角色",
@@ -446,7 +454,12 @@
     "craftingTitle": "刷取檢視中需轉換、合成和鍛造的清單",
     "crafting": "製作清單",
     "gems": "元素晶石",
-    "gemsTitle": "計入突破用的晶石。關閉後，所有消耗中不再計算晶石，首領只為首領素材而刷"
+    "gemsTitle": "計入突破用的晶石。關閉後，所有消耗中不再計算晶石，首領只為首領素材而刷",
+    "presets": "目標預設",
+    "presetsTitle": "你自己的預設，排在內建預設之後。預設不會把目標設得低於目前狀態，所以等級「不變」或天賦為 1 時，該項保持原樣。",
+    "addPreset": "新增預設",
+    "levelAsNow": "不變",
+    "noPresets": "尚無。可在此新增，或手動設定目標後在編輯器中選擇「儲存為預設」。"
   },
   "roster": {
     "search": "搜尋角色",
@@ -662,6 +675,7 @@
     "doneSelecting": "完成選取",
     "done": "已完成",
     "doneGoals": "已完成的目標",
-    "loading": "正在載入養成規劃"
+    "loading": "正在載入養成規劃",
+    "presetSaved": "已儲存預設：{name}"
   }
 }

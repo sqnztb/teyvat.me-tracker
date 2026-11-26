@@ -71,6 +71,10 @@
     "custom": {
       "label": "Custom",
       "title": "Starts at now: set each part yourself"
+    },
+    "own": {
+      "title": "Level {level}, talents {talents}; never below now",
+      "asNow": "as now"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "Capture: {text}",
     "resetTitle": "Back to the capture",
     "reset": "Reset",
-    "cost": "Cost"
+    "cost": "Cost",
+    "savePreset": "Save as preset",
+    "savePresetTitle": "Keep this goal's level and talents as a preset of your own",
+    "presetName": "Preset name",
+    "presetsFull": "{n} presets is the most there can be: remove one in Planner settings"
   },
   "picker": {
     "characters": "Characters",
@@ -446,7 +454,12 @@
     "craftingTitle": "The Farm view's checklist of what to convert, craft and forge",
     "crafting": "Crafting checklist",
     "gems": "Gemstones",
-    "gemsTitle": "Count ascension gemstones. Off: they leave every cost, so bosses are farmed for their boss materials only"
+    "gemsTitle": "Count ascension gemstones. Off: they leave every cost, so bosses are farmed for their boss materials only",
+    "presets": "Goal presets",
+    "presetsTitle": "Your own presets, listed after the built-in ones. A preset never sets a goal below now, so level \"As now\" or a talent at 1 leaves that part as it is.",
+    "addPreset": "Add preset",
+    "levelAsNow": "As now",
+    "noPresets": "None yet. Add one here, or set a goal by hand and pick Save as preset in its editor."
   },
   "roster": {
     "search": "Search characters",
@@ -662,6 +675,7 @@
     "doneSelecting": "Done selecting",
     "done": "Done",
     "doneGoals": "Done goals",
-    "loading": "Loading planner"
+    "loading": "Loading planner",
+    "presetSaved": "Preset saved: {name}"
   }
 }

@@ -71,6 +71,10 @@
     "custom": {
       "label": "自定义",
       "title": "从当前状态开始：自行设置各项"
+    },
+    "own": {
+      "title": "等级 {level}，天赋 {talents}；不低于当前",
+      "asNow": "不变"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "抓取：{text}",
     "resetTitle": "恢复为抓取数据",
     "reset": "重置",
-    "cost": "消耗"
+    "cost": "消耗",
+    "savePreset": "保存为预设",
+    "savePresetTitle": "将此目标的等级和天赋保存为自己的预设",
+    "presetName": "预设名称",
+    "presetsFull": "最多 {n} 个预设：请在养成规划设置中删除一个"
   },
   "picker": {
     "characters": "角色",
@@ -446,7 +454,12 @@
     "craftingTitle": "刷取视图中需转换、合成和锻造的清单",
     "crafting": "制作清单",
     "gems": "元素晶石",
-    "gemsTitle": "计入突破用的晶石。关闭后，所有消耗中不再计算晶石，首领只为首领材料而刷"
+    "gemsTitle": "计入突破用的晶石。关闭后，所有消耗中不再计算晶石，首领只为首领材料而刷",
+    "presets": "目标预设",
+    "presetsTitle": "你自己的预设，排在内置预设之后。预设不会把目标设得低于当前状态，所以等级“不变”或天赋为 1 时，该项保持原样。",
+    "addPreset": "添加预设",
+    "levelAsNow": "不变",
+    "noPresets": "暂无。可在此添加，或手动设置目标后在编辑器中选择“保存为预设”。"
   },
   "roster": {
     "search": "搜索角色",
@@ -662,6 +675,7 @@
     "doneSelecting": "完成选择",
     "done": "已完成",
     "doneGoals": "已完成的目标",
-    "loading": "正在加载养成规划"
+    "loading": "正在加载养成规划",
+    "presetSaved": "已保存预设：{name}"
   }
 }

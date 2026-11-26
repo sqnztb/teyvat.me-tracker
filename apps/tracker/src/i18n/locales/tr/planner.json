@@ -71,6 +71,10 @@
     "custom": {
       "label": "Özel",
       "title": "Şu anki durumdan başlar: her parçayı kendin ayarla"
+    },
+    "own": {
+      "title": "Seviye {level}, yetenekler {talents}; asla şu ankinin altında değil",
+      "asNow": "olduğu gibi"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "Tarama: {text}",
     "resetTitle": "Taramaya geri dön",
     "reset": "Sıfırla",
-    "cost": "Maliyet"
+    "cost": "Maliyet",
+    "savePreset": "Hazır ayar olarak kaydet",
+    "savePresetTitle": "Bu hedefin seviyesini ve yeteneklerini kendi hazır ayarın olarak sakla",
+    "presetName": "Hazır ayar adı",
+    "presetsFull": "En fazla {n} hazır ayar olabilir: Planlayıcı ayarlarından birini kaldır"
   },
   "picker": {
     "characters": "Karakterler",
@@ -446,7 +454,12 @@
     "craftingTitle": "Toplama görünümünde neyin dönüştürüleceği, üretileceği ve işleneceğinin kontrol listesi",
     "crafting": "Simya kontrol listesi",
     "gems": "Taşlar",
-    "gemsTitle": "Yükseltme taşlarını say. Kapalı: hiçbir maliyette yer almaz, patronlar yalnızca patron malzemeleri için kasılır"
+    "gemsTitle": "Yükseltme taşlarını say. Kapalı: hiçbir maliyette yer almaz, patronlar yalnızca patron malzemeleri için kasılır",
+    "presets": "Hedef hazır ayarları",
+    "presetsTitle": "Kendi hazır ayarların, yerleşik olanlardan sonra listelenir. Hazır ayar bir hedefi asla şu anki durumun altına koymaz; bu yüzden \"Olduğu gibi\" seviyesi veya 1'deki bir yetenek o parçayı olduğu gibi bırakır.",
+    "addPreset": "Hazır ayar ekle",
+    "levelAsNow": "Olduğu gibi",
+    "noPresets": "Henüz yok. Buradan ekle ya da bir hedefi elle ayarlayıp düzenleyicisinde Hazır ayar olarak kaydet'i seç."
   },
   "roster": {
     "search": "Karakter ara",
@@ -662,6 +675,7 @@
     "doneSelecting": "Seçim tamam",
     "done": "Tamam",
     "doneGoals": "Tamamlanan hedefler",
-    "loading": "Planlayıcı yükleniyor"
+    "loading": "Planlayıcı yükleniyor",
+    "presetSaved": "Hazır ayar kaydedildi: {name}"
   }
 }

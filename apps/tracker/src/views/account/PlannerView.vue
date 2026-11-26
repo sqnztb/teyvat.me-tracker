@@ -17,10 +17,12 @@ import type {
   CustomCharacter,
   CustomPreset,
   CustomWeapon,
+  GoalPreset,
   PlannerTarget,
   WeaponCurrent,
   WeaponTarget,
 } from '@gdt/shared'
+import { MAX_GOAL_PRESETS } from '@gdt/shared'
 import {
   computed,
   defineAsyncComponent,
@@ -129,7 +131,7 @@ import {
   type WeaponGoalView,
 } from '@/components/planner/model'
 import type { GoalNeeds } from '@/components/planner/needs'
-import { PRESETS, applyPreset, presetById, type PresetId } from '@/components/planner/presets'
+import { applyPreset, presetById, presetList, type PresetId } from '@/components/planner/presets'
 import { captureLogin, resinAt, resinBag, resinReading } from '@/components/planner/resin'
 import type { SeelieWrites } from '@/components/planner/seelie-plan'
 import { farmsNoWeekly, partReadiness, type PartReady } from '@/components/planner/upgrade'
@@ -923,10 +925,21 @@ const allPicked = computed(
 function pickAll() {
   picked.value = allPicked.value ? new Set() : new Set(pendingEntries.value.map((e) => e.id))
 }
+/** Goal presets of the user's own (Planner settings), and every preset with them. */
+const ownPresets = computed(() => settings.value.planner.goalPresets ?? [])
+const presets = computed(() => presetList(ownPresets.value))
+
+/** A goal kept as a preset of the user's own (the goal editor's "Save as preset"). */
+function saveOwnPreset(preset: GoalPreset) {
+  if (ownPresets.value.length >= MAX_GOAL_PRESETS) return
+  void saveSettings({ planner: { goalPresets: [...ownPresets.value, preset] } })
+  feedback.toast({ tone: 'success', title: t('planner.view.presetSaved', { name: preset.name }) })
+}
+
 const bulkPreset = ref<PresetId | ''>('')
 const presetChoices = computed(() => [
   { value: '' as const, label: t('planner.picker.preset') },
-  ...PRESETS.map((p) => ({ value: p.id, label: p.label })),
+  ...presets.value.map((p) => ({ value: p.id, label: p.label })),
 ])
 
 /** Stored targets of some cards, for an Undo. */
@@ -949,7 +962,7 @@ function undoToast(title: string, before: PlannerTarget[]) {
 watch(bulkPreset, (id) => {
   if (!id) return
   bulkPreset.value = ''
-  const preset = presetById(id)
+  const preset = presetById(id, presets.value)
   const p = planner.value
   if (!preset || !p) return
   const list = pickedEntries.value.filter((e) => e.character)
@@ -1517,7 +1530,7 @@ async function addGoals(ops: Ops, open: string | null, title: string) {
 function addCharacters(keys: string[], presetId: PresetId) {
   const p = basePlanner.value
   const g = goodView.value
-  const preset = presetById(presetId)
+  const preset = presetById(presetId, presets.value)
   if (!p || !g || !preset || keys.length === 0) return
   const ops = keys.map((key) =>
     upsert({
@@ -1552,7 +1565,7 @@ function addWeapon(key: string, owner: string) {
 }
 
 function addCustom(custom: CustomCharacter, presetId: PresetId) {
-  const preset = presetById(presetId)
+  const preset = presetById(presetId, presets.value)
   const p = planner.value
   if (!preset || !p) return
   const key = newCustomKey()
@@ -1585,7 +1598,7 @@ function addCustomWeaponGoal() {
 
 /** A pasted preset: each character with the goal preset, each weapon for its character (or spare). */
 function addPreset(preset: CustomPreset, presetId: PresetId) {
-  const goalPreset = presetById(presetId)
+  const goalPreset = presetById(presetId, presets.value)
   if (!goalPreset) return
   const ops: Ops = []
   const owners = new Map<number, string>()
@@ -2125,7 +2138,9 @@ watch([editorShown, itemEditorShown, doneOpen], (now, before) => {
       :names="customNames"
       :farming="farming"
       :start-tab="editorTab"
+      :own-presets="ownPresets"
       @close="closeEditor"
+      @save-preset="saveOwnPreset"
       @character="writeCharacter"
       @character-now="writeCharacterNow"
       @weapon="writeWeapon"
@@ -2158,6 +2173,7 @@ watch([editorShown, itemEditorShown, doneOpen], (now, before) => {
       :taken="taken"
       :start="pickerStart"
       :saving="store.saving.value"
+      :own-presets="ownPresets"
       @close="pickerOpen = false"
       @characters="addCharacters"
       @weapon="addWeapon"

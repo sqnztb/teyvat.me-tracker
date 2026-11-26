@@ -2,7 +2,19 @@ import { decodePlanner } from '@gdt/game-data'
 import plannerJson from '@gdt/game-data/data/planner.json'
 import type { PlannerFile } from '@gdt/game-data/format'
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_PRESET, PRESETS, applyPreset, presetById } from '../presets'
+import {
+  DEFAULT_PRESET,
+  PRESETS,
+  PRESET_LEVELS,
+  applyPreset,
+  newOwnPreset,
+  ownPreset,
+  presetById,
+  presetList,
+  presetShortName,
+  reshapePreset,
+} from '../presets'
+import { levelGrid } from '../level-grid'
 import { defaultCharacterTarget } from '../model'
 
 const planner = decodePlanner(plannerJson as unknown as PlannerFile)
@@ -100,5 +112,70 @@ describe('goal presets', () => {
       'Custom',
     ])
     expect(presetById('nope')).toBeNull()
+  })
+})
+
+describe("the user's own presets", () => {
+  const own = {
+    id: 'abc123',
+    name: 'Support',
+    level: 80,
+    ascension: 5,
+    talents: { auto: 1, skill: 8, burst: 8 },
+  }
+
+  it('sets each talent on its own, never below now', () => {
+    expect(applyPreset(ownPreset(own), now, {}, phases)).toEqual({
+      level: 80,
+      ascension: 5,
+      talents: { auto: 6, skill: 9, burst: 8 },
+      active: true,
+    })
+    const fresh = { level: 1, ascension: 0, talents: { auto: 1, skill: 1, burst: 1 } }
+    expect(applyPreset(ownPreset(own), fresh, {}, phases)).toMatchObject({
+      level: 80,
+      ascension: 5,
+      talents: { auto: 1, skill: 8, burst: 8 },
+    })
+  })
+
+  it('leaves level 1 as now, and clears a Custom mark', () => {
+    const talentsOnly = { ...own, level: 1, ascension: 0 }
+    const custom = applyPreset(preset('custom'), now, {}, phases)
+    const made = applyPreset(ownPreset(talentsOnly), now, custom, phases)
+    expect(made).toMatchObject({ level: 70, ascension: 4 })
+    expect(made.unset).toBeUndefined()
+  })
+
+  it('come after the built-in ones, found by id', () => {
+    const list = presetList([own])
+    expect(list.map((p) => p.id)).toEqual([...PRESETS.map((p) => p.id), 'abc123'])
+    expect(presetById('abc123', list)).toMatchObject({ label: 'Support', own: true })
+    expect(presetById('abc123')).toBeNull()
+    expect(presetList(undefined)).toEqual([...PRESETS])
+  })
+
+  it('are named by shape: 80/1/8/8, 80✦ once ascended', () => {
+    expect(presetShortName(own)).toBe('80/1/8/8')
+    expect(presetShortName({ ...own, ascension: 6 })).toBe('80✦/1/8/8')
+    expect(newOwnPreset()).toMatchObject({ name: '80/8/8/8', level: 80, ascension: 5 })
+    expect(newOwnPreset().id).toMatch(/^[a-z0-9]{6,32}$/)
+  })
+
+  it('keep a typed name when reshaped, a short-form one follows', () => {
+    const named = reshapePreset(own, { talents: { ...own.talents, burst: 10 } })
+    expect(named).toMatchObject({ name: 'Support', talents: { auto: 1, skill: 8, burst: 10 } })
+    const short = { ...own, name: '80/1/8/8' }
+    expect(reshapePreset(short, { level: 90, ascension: 6 })).toMatchObject({
+      name: '90/1/8/8',
+      level: 90,
+      ascension: 6,
+    })
+  })
+
+  it("pick levels from every character's ascension table", () => {
+    expect(PRESET_LEVELS.map((s) => [s.level, s.ascension, s.label])).toEqual(
+      levelGrid(phases).map((s) => [s.level, s.ascension, s.label]),
+    )
   })
 })

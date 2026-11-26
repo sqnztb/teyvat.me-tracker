@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { materialName } from '@/utils/materials'
 import type { MaterialKind, PlannerData } from '@gdt/game-data'
-import type { CustomCharacter, CustomPreset, CustomWeapon, Good } from '@gdt/shared'
+import type { CustomCharacter, CustomPreset, CustomWeapon, GoalPreset, Good } from '@gdt/shared'
 import { computed, reactive, ref, watch } from 'vue'
 import { ClipboardPaste, FileUp, Plus, Search } from 'lucide-vue-next'
 import MaterialIcon from '@/components/materials-page/MaterialIcon.vue'
@@ -20,7 +20,7 @@ import { PresetError, readPreset } from './custom-preset'
 import CustomWeaponForm from './CustomWeaponForm.vue'
 import { materialSoft } from './material-soft'
 import { characterGoalId, itemGoalId } from './model'
-import { DEFAULT_PRESET, PRESETS, presetById, type PresetId } from './presets'
+import { DEFAULT_PRESET, presetById, presetList, type PresetId } from './presets'
 import RosterGrid from './RosterGrid.vue'
 import WeaponChooser from './WeaponChooser.vue'
 
@@ -44,6 +44,8 @@ const props = defineProps<{
   /** The tab it opens on (else the last one used). */
   start?: Mode | null
   saving?: boolean
+  /** Goal presets of the user's own (Planner settings), after the built-in ones. */
+  ownPresets?: readonly GoalPreset[]
 }>()
 const emit = defineEmits<{
   close: []
@@ -58,9 +60,17 @@ const emit = defineEmits<{
 const mode = ref<Mode>('character')
 const query = ref('')
 const selected = ref<Set<string>>(new Set())
-const savedPreset = readStorage('planner:preset')
-const preset = ref<PresetId>(presetById(savedPreset ?? '')?.id ?? DEFAULT_PRESET)
-watch(preset, (value) => writeStorage('planner:preset', value))
+const presets = computed(() => presetList(props.ownPresets))
+// The choice as picked: one of the user's own may load after the picker, or
+// be removed since (then the default stands in, the choice kept till another).
+const picked = ref<PresetId>(readStorage('planner:preset') ?? DEFAULT_PRESET)
+const preset = computed<PresetId>({
+  get: () => presetById(picked.value, presets.value)?.id ?? DEFAULT_PRESET,
+  set: (value) => {
+    picked.value = value
+    writeStorage('planner:preset', value)
+  },
+})
 const blank = (): CustomCharacter => ({ name: '', rarity: 5, element: 'Pyro', weapon: 'sword' })
 const blankWeapon = (): CustomWeapon => ({ name: '', rarity: 5, type: 'sword' })
 const custom = reactive<{ profile: CustomCharacter; weapon: CustomWeapon }>({
@@ -174,8 +184,8 @@ const MODES = computed(() => [
   { value: 'item' as const, label: t('planner.picker.items') },
   { value: 'custom' as const, label: t('planner.card.custom') },
 ])
-const presetOptions = computed(() => PRESETS.map((p) => ({ value: p.id, label: p.label })))
-const presetTitle = computed(() => presetById(preset.value)?.title ?? '')
+const presetOptions = computed(() => presets.value.map((p) => ({ value: p.id, label: p.label })))
+const presetTitle = computed(() => presetById(preset.value, presets.value)?.title ?? '')
 
 function addCharacters() {
   if (selected.value.size) emit('characters', [...selected.value], preset.value)

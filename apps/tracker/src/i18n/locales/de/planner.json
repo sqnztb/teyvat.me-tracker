@@ -71,6 +71,10 @@
     "custom": {
       "label": "Eigene",
       "title": "Beginnt beim aktuellen Stand: jeden Teil selbst festlegen"
+    },
+    "own": {
+      "title": "Stufe {level}, Talente {talents}; nie unter dem aktuellen Stand",
+      "asNow": "wie jetzt"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "Erfassung: {text}",
     "resetTitle": "Zurück zur Erfassung",
     "reset": "Zurücksetzen",
-    "cost": "Kosten"
+    "cost": "Kosten",
+    "savePreset": "Als Vorlage speichern",
+    "savePresetTitle": "Stufe und Talente dieses Ziels als eigene Vorlage behalten",
+    "presetName": "Name der Vorlage",
+    "presetsFull": "Mehr als {n} Vorlagen gehen nicht: entferne eine in den Planer-Einstellungen"
   },
   "picker": {
     "characters": "Figuren",
@@ -446,7 +454,12 @@
     "craftingTitle": "Checkliste der Farm-Ansicht: was umzuwandeln, herzustellen und zu schmieden ist",
     "crafting": "Herstell-Checkliste",
     "gems": "Edelsteine",
-    "gemsTitle": "Aufstiegs-Edelsteine zählen. Aus: Sie fallen aus allen Kosten, Bosse werden nur für ihre Bossmaterialien gefarmt"
+    "gemsTitle": "Aufstiegs-Edelsteine zählen. Aus: Sie fallen aus allen Kosten, Bosse werden nur für ihre Bossmaterialien gefarmt",
+    "presets": "Ziel-Vorlagen",
+    "presetsTitle": "Deine eigenen Vorlagen, nach den vorgegebenen aufgeführt. Eine Vorlage setzt ein Ziel nie unter den aktuellen Stand, also lässt Stufe „Wie jetzt“ oder ein Talent auf 1 diesen Teil, wie er ist.",
+    "addPreset": "Vorlage hinzufügen",
+    "levelAsNow": "Wie jetzt",
+    "noPresets": "Noch keine. Füge hier eine hinzu oder lege ein Ziel von Hand fest und wähle in seinem Editor „Als Vorlage speichern“."
   },
   "roster": {
     "search": "Figuren suchen",
@@ -662,6 +675,7 @@
     "doneSelecting": "Auswahl beenden",
     "done": "Erledigt",
     "doneGoals": "Erledigte Ziele",
-    "loading": "Planer wird geladen"
+    "loading": "Planer wird geladen",
+    "presetSaved": "Vorlage gespeichert: {name}"
   }
 }

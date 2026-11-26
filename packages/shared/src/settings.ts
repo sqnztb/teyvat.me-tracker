@@ -89,7 +89,32 @@ export interface PlannerSettings {
    * before it: read as on.
    */
   solvent: boolean
+  /**
+   * Goal presets of the user's own, shown after the built-in ones (Max,
+   * 80/8/8/8…) wherever a preset is picked: "80 + 1/8/8" for a character
+   * whose normal attack isn't needed. Absent in settings saved before it:
+   * none.
+   */
+  goalPresets: GoalPreset[]
 }
+
+/**
+ * A goal preset made by the user: a level pair and each talent. Like the
+ * built-in presets it never sets a goal below where the character is now, so
+ * level 1 or a talent at 1 leaves that part as it is.
+ */
+export interface GoalPreset {
+  /** 6–32 lowercase letters and digits (a goal id's shape). */
+  id: string
+  /** 1–40 characters, shown on the preset's button. */
+  name: string
+  level: number
+  ascension: number
+  talents: { auto: number; skill: number; burst: number }
+}
+
+/** At most this many goal presets of the user's own. */
+export const MAX_GOAL_PRESETS = 20
 
 /**
  * The site's languages: every language Genshin Impact ships, English first
@@ -206,6 +231,7 @@ export const ACCOUNT_SETTINGS_DEFAULTS: AccountSettings = {
     crafting: true,
     gems: true,
     solvent: true,
+    goalPresets: [],
   },
   resin: null,
   favoriteCharacters: [],

@@ -71,6 +71,10 @@
     "custom": {
       "label": "Tùy chỉnh",
       "title": "Bắt đầu từ hiện tại: tự đặt từng phần"
+    },
+    "own": {
+      "title": "Cấp {level}, Thiên Phú {talents}; không thấp hơn hiện tại",
+      "asNow": "giữ hiện tại"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "Bản ghi: {text}",
     "resetTitle": "Quay về bản ghi",
     "reset": "Đặt lại",
-    "cost": "Chi phí"
+    "cost": "Chi phí",
+    "savePreset": "Lưu thành thiết lập sẵn",
+    "savePresetTitle": "Giữ cấp và Thiên Phú của mục tiêu này làm thiết lập sẵn của riêng bạn",
+    "presetName": "Tên thiết lập sẵn",
+    "presetsFull": "Tối đa {n} thiết lập sẵn: xóa bớt một cái trong Thiết lập Kế hoạch"
   },
   "picker": {
     "characters": "Nhân Vật",
@@ -446,7 +454,12 @@
     "craftingTitle": "Danh sách những gì cần chuyển hóa, ghép và rèn trong chế độ Farm",
     "crafting": "Danh sách ghép",
     "gems": "Đá quý",
-    "gemsTitle": "Tính đá quý đột phá. Tắt: không tính vào mọi chi phí, boss chỉ cày để lấy nguyên liệu boss"
+    "gemsTitle": "Tính đá quý đột phá. Tắt: không tính vào mọi chi phí, boss chỉ cày để lấy nguyên liệu boss",
+    "presets": "Thiết lập sẵn mục tiêu",
+    "presetsTitle": "Thiết lập sẵn của riêng bạn, hiện sau các thiết lập có sẵn. Thiết lập sẵn không bao giờ đặt mục tiêu thấp hơn hiện tại, nên cấp \"Giữ hiện tại\" hoặc Thiên Phú ở 1 sẽ giữ nguyên phần đó.",
+    "addPreset": "Thêm thiết lập sẵn",
+    "levelAsNow": "Giữ hiện tại",
+    "noPresets": "Chưa có. Thêm ở đây, hoặc tự đặt một mục tiêu rồi chọn Lưu thành thiết lập sẵn trong trình chỉnh sửa của nó."
   },
   "roster": {
     "search": "Tìm nhân vật",
@@ -662,6 +675,7 @@
     "doneSelecting": "Chọn xong",
     "done": "Xong",
     "doneGoals": "Mục tiêu đã xong",
-    "loading": "Đang tải Kế hoạch"
+    "loading": "Đang tải Kế hoạch",
+    "presetSaved": "Đã lưu thiết lập sẵn: {name}"
   }
 }

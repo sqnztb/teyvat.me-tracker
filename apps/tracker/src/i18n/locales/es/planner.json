@@ -71,6 +71,10 @@
     "custom": {
       "label": "Personalizado",
       "title": "Empieza en el estado actual: ajusta cada parte tú"
+    },
+    "own": {
+      "title": "Nivel {level}, talentos {talents}; nunca por debajo del actual",
+      "asNow": "como ahora"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "Captura: {text}",
     "resetTitle": "Volver a la captura",
     "reset": "Restablecer",
-    "cost": "Coste"
+    "cost": "Coste",
+    "savePreset": "Guardar como preajuste",
+    "savePresetTitle": "Guarda el nivel y los talentos de este objetivo como un preajuste propio",
+    "presetName": "Nombre del preajuste",
+    "presetsFull": "{n} preajustes es el máximo: quita uno en Ajustes del Planificador"
   },
   "picker": {
     "characters": "Personajes",
@@ -446,7 +454,12 @@
     "craftingTitle": "La lista de la vista de farmeo con lo que hay que transformar, sintetizar y forjar",
     "crafting": "Lista de síntesis",
     "gems": "Gemas",
-    "gemsTitle": "Cuenta las gemas de ascensión. Desactivado: salen de todos los costes y los jefes se farmean solo por sus materiales"
+    "gemsTitle": "Cuenta las gemas de ascensión. Desactivado: salen de todos los costes y los jefes se farmean solo por sus materiales",
+    "presets": "Preajustes de objetivo",
+    "presetsTitle": "Tus propios preajustes, después de los incluidos. Un preajuste nunca deja un objetivo por debajo del estado actual, así que el nivel «Como ahora» o un talento en 1 deja esa parte como está.",
+    "addPreset": "Añadir preajuste",
+    "levelAsNow": "Como ahora",
+    "noPresets": "Ninguno aún. Añade uno aquí, o ajusta un objetivo a mano y elige Guardar como preajuste en su editor."
   },
   "roster": {
     "search": "Buscar personajes",
@@ -662,6 +675,7 @@
     "doneSelecting": "Terminar selección",
     "done": "Hecho",
     "doneGoals": "Objetivos hechos",
-    "loading": "Cargando planificador"
+    "loading": "Cargando planificador",
+    "presetSaved": "Preajuste guardado: {name}"
   }
 }

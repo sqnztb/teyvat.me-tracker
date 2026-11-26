@@ -71,6 +71,10 @@
     "custom": {
       "label": "Kustom",
       "title": "Mulai dari kondisi sekarang: atur tiap bagian sendiri"
+    },
+    "own": {
+      "title": "Level {level}, talenta {talents}; tidak pernah di bawah sekarang",
+      "asNow": "seperti sekarang"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "Tangkapan: {text}",
     "resetTitle": "Kembali ke tangkapan",
     "reset": "Atur ulang",
-    "cost": "Biaya"
+    "cost": "Biaya",
+    "savePreset": "Simpan sebagai preset",
+    "savePresetTitle": "Simpan level dan talenta target ini sebagai preset milikmu",
+    "presetName": "Nama preset",
+    "presetsFull": "Paling banyak {n} preset: hapus satu di Pengaturan Perencana"
   },
   "picker": {
     "characters": "Karakter",
@@ -446,7 +454,12 @@
     "craftingTitle": "Daftar periksa di tampilan Farming untuk yang dikonversi, di-craft dan di-forge",
     "crafting": "Daftar crafting",
     "gems": "Batu permata",
-    "gemsTitle": "Hitung batu permata ascension. Mati: tidak masuk biaya apa pun, boss hanya di-farm untuk material boss"
+    "gemsTitle": "Hitung batu permata ascension. Mati: tidak masuk biaya apa pun, boss hanya di-farm untuk material boss",
+    "presets": "Preset target",
+    "presetsTitle": "Preset milikmu sendiri, tampil setelah preset bawaan. Preset tidak pernah membuat target di bawah kondisi sekarang, jadi level \"Seperti sekarang\" atau talenta di 1 membiarkan bagian itu apa adanya.",
+    "addPreset": "Tambah preset",
+    "levelAsNow": "Seperti sekarang",
+    "noPresets": "Belum ada. Tambahkan di sini, atau atur target secara manual lalu pilih Simpan sebagai preset di editornya."
   },
   "roster": {
     "search": "Cari karakter",
@@ -662,6 +675,7 @@
     "doneSelecting": "Selesai memilih",
     "done": "Selesai",
     "doneGoals": "Target selesai",
-    "loading": "Memuat perencana"
+    "loading": "Memuat perencana",
+    "presetSaved": "Preset disimpan: {name}"
   }
 }

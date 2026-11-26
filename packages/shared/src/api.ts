@@ -9,6 +9,7 @@ import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from './password'
 import { ALL_PARTS_NOTE, OFF_SECTIONS, REMOVABLE_PARTS, type RemovablePart } from './off'
 import {
   MAX_FAVORITE_CHARACTERS,
+  MAX_GOAL_PRESETS,
   MAX_PROGRESSION_GRAPHS,
   SITE_LANGUAGES,
   TAB_BAR_MAX,
@@ -316,6 +317,23 @@ export const userSettingsPatch = z
   .partial()
   .strict()
 
+/**
+ * A goal preset of the user's own (Planner settings): a level pair and each
+ * talent, applied never below now. The id and talent rules are those of
+ * goal ids and character targets (written out here: those are declared
+ * further down).
+ */
+const presetTalent = z.number().int().min(1).max(10)
+export const goalPresetSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9]{6,32}$/, 'Not a preset id'),
+    name: z.string().trim().min(1).max(40),
+    level: z.number().int().min(1).max(90),
+    ascension: z.number().int().min(0).max(6),
+    talents: z.object({ auto: presetTalent, skill: presetTalent, burst: presetTalent }).strict(),
+  })
+  .strict()
+
 export const accountSettingsPatch = z
   .object({
     materialsGraph: z
@@ -350,6 +368,11 @@ export const accountSettingsPatch = z
         crafting: z.boolean(),
         gems: z.boolean(),
         solvent: z.boolean(),
+        /** Goal presets of the user's own: the whole list, each id once. */
+        goalPresets: z
+          .array(goalPresetSchema)
+          .max(MAX_GOAL_PRESETS)
+          .refine((list) => new Set(list.map((p) => p.id)).size === list.length, 'Each id once'),
       })
       .partial()
       .strict(),

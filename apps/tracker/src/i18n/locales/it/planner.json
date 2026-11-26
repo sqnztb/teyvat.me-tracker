@@ -71,6 +71,10 @@
     "custom": {
       "label": "Personalizzato",
       "title": "Parte dallo stato attuale: imposta ogni parte da te"
+    },
+    "own": {
+      "title": "Livello {level}, talenti {talents}; mai sotto lo stato attuale",
+      "asNow": "come ora"
     }
   },
   "task": {
@@ -323,7 +327,11 @@
     "capture": "Cattura: {text}",
     "resetTitle": "Torna alla cattura",
     "reset": "Ripristina",
-    "cost": "Costo"
+    "cost": "Costo",
+    "savePreset": "Salva come preimpostato",
+    "savePresetTitle": "Tieni livello e talenti di questo obiettivo come preimpostato tuo",
+    "presetName": "Nome del preimpostato",
+    "presetsFull": "{n} preimpostati è il massimo: rimuovine uno nelle Impostazioni del Pianificatore"
   },
   "picker": {
     "characters": "Personaggi",
@@ -446,7 +454,12 @@
     "craftingTitle": "La lista della vista Farm di cosa convertire, creare e forgiare",
     "crafting": "Lista di creazione",
     "gems": "Gemme",
-    "gemsTitle": "Conta le gemme dell'ascensione. Disattivato: escono da ogni costo e i boss si farmano solo per i loro materiali"
+    "gemsTitle": "Conta le gemme dell'ascensione. Disattivato: escono da ogni costo e i boss si farmano solo per i loro materiali",
+    "presets": "Preimpostati degli obiettivi",
+    "presetsTitle": "I tuoi preimpostati, elencati dopo quelli inclusi. Un preimpostato non porta mai un obiettivo sotto lo stato attuale, quindi il livello «Come ora» o un talento a 1 lascia quella parte com'è.",
+    "addPreset": "Aggiungi preimpostato",
+    "levelAsNow": "Come ora",
+    "noPresets": "Ancora nessuno. Aggiungine uno qui, oppure imposta un obiettivo a mano e scegli Salva come preimpostato nel suo editor."
   },
   "roster": {
     "search": "Cerca personaggi",
@@ -662,6 +675,7 @@
     "doneSelecting": "Fine selezione",
     "done": "Fatti",
     "doneGoals": "Obiettivi fatti",
-    "loading": "Caricamento pianificatore"
+    "loading": "Caricamento pianificatore",
+    "presetSaved": "Preimpostato salvato: {name}"
   }
 }

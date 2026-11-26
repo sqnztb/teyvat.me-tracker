@@ -9,13 +9,14 @@ import type { PlannerOptions, PlannerOptionsPatch } from '@/data/planner-setting
 import { t } from '@/i18n'
 import { MAX_REFRESHES, REFRESH_RESIN } from './farm-today'
 import AmountChips from './AmountChips.vue'
+import GoalPresetsEditor from './GoalPresetsEditor.vue'
 import { addMark, addStep, formatStep } from './resin'
 
 /**
  * The planner's account settings: Adventure Rank, World Level, the daily
  * resin refreshes the Farm view counts days with, the resin tracker's quick
- * buttons and "when resin reaches" amounts (chips, like Seelie's), and the
- * switches. Each
+ * buttons and "when resin reaches" amounts (chips, like Seelie's), the
+ * switches, and the user's own goal presets (GoalPresetsEditor). Each
  * change is saved as it is made (no Save button). AR and WL left empty
  * follow what irminsul read at the newest login, shown as the placeholder.
  */
@@ -203,6 +204,16 @@ const setMarks = (resinMarks: number[]) => emit('change', { planner: { resinMark
             @update:model-value="setOption('crafting', $event)"
           />
         </div>
+      </div>
+      <div class="flex flex-col gap-1 border-t border-border-subtle pt-3">
+        <span class="text-sm text-text-secondary" :title="$t('planner.settings.presetsTitle')">{{
+          $t('planner.settings.presets')
+        }}</span>
+        <p class="text-xs text-text-muted">{{ $t('planner.settings.presetsTitle') }}</p>
+        <GoalPresetsEditor
+          :presets="settings.planner.goalPresets ?? []"
+          @change="(goalPresets) => emit('change', { planner: { goalPresets } })"
+        />
       </div>
     </div>
   </UiModal>
